@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fütterung eintragen – SpiderLog{% endblock %}
+
+{% block body %}
+    {% set row_class = 'flex flex-col gap-1.5' %}
+    {% set label_class = 'text-xs font-medium uppercase tracking-wide text-humus-500' %}
+    {% set input_class = 'w-full rounded-xl border border-humus-200 bg-white px-4 py-3 text-humus-800 focus:border-moss-500 focus:outline-none' %}
+
+    <div class="px-5 py-6">
+        <h1 class="font-display text-2xl italic text-humus-800 mb-6">Fütterung eintragen</h1>
+
+        {{ form_start(form, { attr: { class: 'flex flex-col gap-5' } }) }}
+
+        {% if form.spider is defined %}
+            {{ form_row(form.spider, {
+                row_attr:   { class: row_class },
+                label_attr: { class: label_class },
+                attr:       { class: input_class },
+            }) }}
+        {% endif %}
+
+        {{ form_row(form.date, {
+            row_attr:   { class: row_class },
+            label_attr: { class: label_class },
+            attr:       { class: input_class },
+        }) }}
+
+        {{ form_row(form.food, {
+            row_attr:   { class: row_class },
+            label_attr: { class: label_class },
+            attr:       { class: input_class },
+        }) }}
+
+        {{ form_row(form.quantity, {
+            row_attr:   { class: row_class },
+            label_attr: { class: label_class },
+            attr:       { class: input_class, min: 1, inputmode: 'numeric' },
+        }) }}
+
+        <button type="submit" class="mt-2 rounded-full bg-gradient-to-r from-moss-500 to-moss-600 py-3 font-medium text-sand-100 shadow-lift">
+            Speichern
+        </button>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
